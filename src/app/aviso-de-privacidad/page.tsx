@@ -2,22 +2,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import { AVISO, avisoBloqueaFormulario } from "@/lib/aviso";
 import { marca } from "@/lib/contacto";
-import { esProduccion } from "@/lib/entorno";
 import { migaAviso, serializar } from "@/lib/jsonld";
-
-/**
- * Datos que completa el cliente. Vacío = sin entregar: en vista previa se ve el hueco;
- * en producción el texto completo no se muestra hasta tener los cuatro datos y la revisión legal.
- */
-const AVISO = {
-  razonSocial: "",
-  rfc: "",
-  domicilio: "",
-  contactoArco: "", // responsable o correo que atiende solicitudes ARCO
-  revisadoPorLegal: false,
-  actualizado: "22 de diciembre de 2026",
-};
 
 const TITULO = "Aviso de privacidad del showroom en Guadalajara | HUO";
 const DESCRIPCION =
@@ -54,9 +41,7 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
 }
 
 export default function AvisoDePrivacidad() {
-  const completo =
-    AVISO.revisadoPorLegal && [AVISO.razonSocial, AVISO.rfc, AVISO.domicilio, AVISO.contactoArco].every(Boolean);
-  const enActualizacion = esProduccion() && !completo;
+  const enActualizacion = avisoBloqueaFormulario();
 
   const responsable = <Dato valor={AVISO.razonSocial} hueco="Razón social por confirmar" />;
   const contacto = <Dato valor={AVISO.contactoArco} hueco="Responsable / correo ARCO" />;

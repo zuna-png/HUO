@@ -1,6 +1,7 @@
 // Solicitud de visita al showroom: valida y crea un lead en Bitrix24.
 import { NextResponse } from "next/server";
 import { excedeLimite, ipCliente, leerCuerpo, rechazar, rechazo } from "../_util";
+import { avisoBloqueaFormulario } from "@/lib/aviso";
 import { crearLeadBitrix, type DatosLead } from "@/lib/bitrix";
 import { esProduccion, sitioUrl } from "@/lib/entorno";
 import { verificarTurnstile } from "@/lib/turnstile";
@@ -27,6 +28,8 @@ function origenExterno(referente: string, req: Request): string {
 export async function POST(req: Request) {
   const noAdmitida = rechazar(req);
   if (noAdmitida) return noAdmitida;
+  // Sin aviso de privacidad completo no se recaban datos: se responde sin leer el cuerpo.
+  if (avisoBloqueaFormulario()) return rechazo(SIN_SERVICIO, 503);
   const cuerpo = await leerCuerpo(req);
   if (cuerpo instanceof NextResponse) return cuerpo;
 
