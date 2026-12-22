@@ -1,6 +1,6 @@
 # HUO: plan del sitio web (MVP al 5 de enero de 2027)
 
-Última actualización: 2026-12-22. Estado: **por aprobar**. No se genera código hasta el visto bueno del usuario.
+Última actualización: 2026-12-22. Estado: **aprobado** por el usuario (2026-12-22); Fase 0 en revisión.
 
 > **HUO inspira.** LADE abastece y LYNX innova. Si un texto podría ser de otra marca, está mal escrito.
 > Promesa: *Inspirar tus espacios, respaldar tu prestigio.* CTA: **Agende una visita de diseño previa cita**.
@@ -264,7 +264,7 @@ Botón por fila: "Ver esta línea en el showroom".
 ## 6. SEO y GEO
 
 ### 6.1 Entorno
-`SITIO_URL` se lee al compilar; si cambia, se recompila. Indexa solo si es `https://www.huosoluciones.com` (o sin www). Copiar `../LADE/web/src/lib/entorno.ts` cambiando dominios y valor por defecto. Sin lógica basada en Vercel. El hosting redirige la raíz sin www a www.
+`SITIO_URL` se lee al compilar; si cambia, se recompila. Indexa solo si es `https://www.huosoluciones.com` (o sin www). Patrón de `../LYNX/src/lib/entorno.ts`: `next.config.mjs` incrusta `SITIO_URL` al compilar para que valga igual en servidor y navegador (lo necesita el formulario). Sin lógica basada en Vercel. El hosting redirige la raíz sin www a www.
 
 ### 6.2 Archivos
 - `robots.ts`: igual que `../LADE/web/src/app/robots.ts`. En producción permite todo salvo `/api/` y nombra a `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` y `GPTBot`. Fuera de producción, `Disallow: /`.
@@ -322,9 +322,10 @@ Además: canonical, Open Graph (`es_MX`), imagen OG tipográfica, `lang="es-MX"`
 
 **`POST /api/visita`**
 - Protecciones tomadas de LYNX: `../LYNX/src/app/api/_util.ts` (origen, tipo, tamaño), `../LYNX/src/lib/turnstile.ts`, `../LYNX/src/components/Turnstile.tsx`, y `limpiarLinea` de `../LYNX/src/lib/bitrix.ts`.
-- Trampa `web`, validación en servidor de todos los campos y el consentimiento, límite de envíos por IP en memoria.
+- Trampa `web`, validación en servidor de todos los campos y el consentimiento, límite de envíos por IP en memoria (último valor de `x-forwarded-for`; supone un solo proxy delante, por confirmar con el hosting. Si además hay Cloudflare con proxy, usar `CF-Connecting-IP`).
+- Ningún mensaje de error dirige a WhatsApp, porque puede no estar publicado.
 - UTM, página y origen del referente como en `../LADE/web/src/app/api/cotizacion/route.ts` y `Cotizacion.tsx`.
-- `crm.lead.add`: `TITLE` "Web HUO visita: {nombre}", `NAME`, `COMPANY_TITLE`, `PHONE`, `EMAIL`, `ADDRESS_CITY`, `SOURCE_ID` "WEB", `SOURCE_DESCRIPTION` "Web HUO: visita al showroom ({pagina})", `UTM_*`, `ASSIGNED_BY_ID` si hay responsable, y en `COMMENTS` perfil, espacio, línea, fecha, horario y referente.
+- `crm.lead.add`: `TITLE` "Web HUO visita: {nombre}", `NAME`, `COMPANY_TITLE`, `PHONE`, `EMAIL`, `ADDRESS_CITY`, `SOURCE_ID` "WEB", `SOURCE_DESCRIPTION` "Web HUO: visita al showroom ({pagina})", `UTM_*`, `ASSIGNED_BY_ID` si hay responsable, y en `COMMENTS` perfil, espacio, línea, fecha, horario, referente y la constancia del consentimiento ("Aceptó el aviso de privacidad: sí", con fecha y hora del servidor). Sin webhook, el registro en consola oculta los datos personales, incluido el nombre dentro de `TITLE`.
 - En producción sin webhook o sin secreto de Turnstile: 503 con mensaje claro. Nunca se pierde un lead en silencio.
 - El formulario espera la respuesta antes de confirmar.
 
@@ -347,15 +348,15 @@ Además: canonical, Open Graph (`es_MX`), imagen OG tipográfica, `lang="es-MX"`
 | 4. QA y revisión | 29 dic a 2 ene | Visto bueno del cliente |
 | 5. Publicación | 4 y 5 ene | En línea, 301 verificados |
 
-Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Documents/Proyects/LYNX_HUO_LADE/HUO` (salvo E1), leer antes este PLAN, no hacer commit, push ni deploy, no tocar `investigacion/` ni `PLAN.md`, no tocar LADE ni LYNX (solo lectura), no inventar datos, sin secretos en el código. Skills: `/Users/eduardonavarro/.claude/skills/karpathy-guidelines/SKILL.md` y `/Users/eduardonavarro/.claude/skills/verification-before-completion/SKILL.md`.
+Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Documents/Proyects/LYNX_HUO_LADE/HUO` (salvo E1), leer antes este PLAN, no hacer commit, push ni deploy, no tocar `investigacion/` ni `PLAN.md`, no tocar LADE ni LYNX (solo lectura), no inventar datos, sin secretos en el código. **Nunca correr `next dev` ni `next build` dentro del repo:** se usa una copia `rsync` en el scratchpad y los servidores se detienen por PID (regla del proyecto). Donde un encargo pida build, es en la copia. Skills: `/Users/eduardonavarro/.claude/skills/karpathy-guidelines/SKILL.md` y `/Users/eduardonavarro/.claude/skills/verification-before-completion/SKILL.md`.
 
 ### Fase 0
 
-**E1. minion-frontend · Scaffold**
+**E1. minion-frontend · Scaffold (terminado, commit b266ee0)**
 - Paralelo con: ninguno.
-- Archivos: `/Users/eduardonavarro/Documents/Proyects/LYNX_HUO_LADE/HUO-scaffold/` (carpeta temporal) y `HUO/`.
-- Encargo: crear en `HUO-scaffold/` un proyecto Next.js 16 (App Router, `src/`, TypeScript, Tailwind 3.4) con las versiones de `../LADE/web/package.json`, sin `@upstash/redis`; `tsconfig.json`, `postcss.config.mjs` y `.gitignore` como en LADE (agregar `!.env.example`). Copiar a `HUO/` sin `.git`, `node_modules` ni `.next`, **sin borrar ni sobrescribir `investigacion/` ni `PLAN.md`** (nada de `rsync --delete`). Ejecutar `npm install` en `HUO/`. Reportar que `HUO-scaffold/` puede borrarse.
-- Listo cuando: `npm run build` pasa en `HUO/` e `investigacion/benchmarks.md` y `PLAN.md` siguen intactos.
+- Archivos: `HUO/`.
+- Encargo (como se hizo): proyecto Next.js 16 (App Router, `src/`, TypeScript, Tailwind 3.4) escrito a mano, sin `create-next-app` y sin carpeta `HUO-scaffold/`, con las versiones de `../LADE/web/package.json` menos `@upstash/redis`, sin tocar `investigacion/` ni `PLAN.md`.
+- Listo cuando: el build pasa en una copia del repo y `investigacion/benchmarks.md` y `PLAN.md` siguen intactos.
 - Depende del cliente: nada.
 
 **E2. minion-frontend · Tokens, fuentes y estructura**
@@ -389,7 +390,7 @@ Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Doc
 | # | Minion | Orden | Archivos | Encargo y criterio de listo | Con marcadores ya | Espera al cliente |
 |---|---|---|---|---|---|---|
 | E6 | minion-frontend | después de 5 | `src/data/textos.ts`, `src/components/{Hero,Showroom,Lineas,Taller,Nosotros,Preguntas}.tsx`, `src/app/page.tsx` | Secciones de 3.1 con los textos literales de la 5 y diseño de la 4. Listo: un H1, anclas correctas, sin [E] visible en producción | Todo | Líneas, fotos, horario, años |
-| E7 | minion-frontend | después de 5; paralelo con 6 (no toca `page.tsx`) | `src/components/{FormularioVisita,Turnstile}.tsx` | Formulario de 3.2 contra `/api/visita`, errores por campo, éxito y WhatsApp; prellena la línea. Listo: utilizable con teclado y en 360 px | Todo | WhatsApp |
+| E7 | minion-frontend | después de 5; paralelo con 6 (no toca `page.tsx`) | `src/components/{FormularioVisita,Turnstile}.tsx` | Formulario de 3.2 contra `/api/visita` (las líneas sin confirmar no aparecen en producción; la lista y la validación de `src/lib/visita.ts` deben coincidir), errores por campo, éxito y WhatsApp; prellena la línea. Listo: utilizable con teclado y en 360 px | Todo | WhatsApp |
 | E8 | minion-frontend | después de 6 y 7 | `src/app/{page.tsx,layout.tsx,opengraph-image.tsx}`, `src/app/aviso-de-privacidad/page.tsx`, `src/lib/jsonld.ts` | Montar formulario; 6.3, 6.4 y aviso en borrador. Skills `~/.claude/skills/seo-schema/SKILL.md`. Listo: JSON-LD válido, longitudes exactas | Borrador | Razón social, RFC, domicilio, responsable |
 | E9 | minion-copy | después de 8 | `src/data/textos.ts` | Revisar contra 5 y la voz de marca; solo corregir errores. Listo: sin vocabulario de LADE o LYNX | Todo | |
 | E10 | minion-qa | después de 9 | ninguno | Criterios de 3, 4, 6 y 7; Lighthouse móvil ≥ 90; lectura sin JavaScript; envío de prueba | Con consola | Lead real en Bitrix, hosting, DNS |
