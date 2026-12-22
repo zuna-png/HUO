@@ -1,3 +1,89 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --foco: theme("colors.bronce");
+  }
+
+  /* Todo bloque con fondo nogal lleva esta clase: ajusta texto y foco. */
+  .sobre-nogal {
+    --foco: theme("colors.laton");
+    @apply bg-nogal text-yeso;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Alto del menú fijo, para que las anclas no queden debajo. */
+    scroll-padding-top: 7.5rem;
+    caret-color: theme("colors.bronce");
+    scrollbar-color: theme("colors.tabaco") theme("colors.yeso");
+  }
+
+  @screen md {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  body {
+    @apply bg-yeso font-sans text-[1.0625rem] leading-[1.6] text-nogal antialiased lg:text-lg lg:leading-[1.6];
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+
+  p {
+    @apply max-w-medida;
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: theme("colors.laton");
+    color: theme("colors.nogal");
+  }
+}
+
+@layer components {
+  /* Firma "canto de luz": el único movimiento del sitio. Se enciende una vez al cargar. */
+  .canto-luz {
+    height: 2px;
+    background: theme("colors.luz");
+    box-shadow:
+      0 2px 6px theme("colors.luz / 55%"),
+      0 8px 24px 2px theme("colors.luz / 28%");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .canto-luz {
+      animation: encender 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+  }
+
+  @keyframes encender {
+    from {
+      clip-path: inset(-2rem 100% -3rem -2rem);
+      opacity: 0.2;
+    }
+    to {
+      clip-path: inset(-2rem -2rem -3rem -2rem);
+      opacity: 1;
+    }
+  }
+}
