@@ -7,8 +7,9 @@ export type Dato = { valor: string; ejemplo: boolean };
 
 export const marca: Dato = { valor: "HUO", ejemplo: false };
 export const direccion: Dato = { valor: "Av. Niños Héroes 1880, Col. Americana, 44160 Guadalajara, Jalisco", ejemplo: true };
-export const telefono: Dato = { valor: "(33) 3812 2444", ejemplo: true };
-export const correo: Dato = { valor: "contacto@huosoluciones.com", ejemplo: true };
+// Confirmado por el usuario el 22-dic: se usa el del sitio actual mientras el cliente no indique otro.
+export const telefono: Dato = { valor: "(33) 3812 2444", ejemplo: false };
+export const correo: Dato = { valor: "contacto@huosoluciones.com", ejemplo: false };
 /** Solo dígitos con lada de país, como lo pide wa.me. Vacío mientras no haya número de HUO. */
 export const whatsapp: Dato = { valor: "", ejemplo: true };
 export const horario: Dato = { valor: "Lunes a viernes, por definir", ejemplo: true };
