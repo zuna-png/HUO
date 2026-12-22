@@ -56,7 +56,7 @@ export default function WhatsAppFlotante() {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex min-h-12 items-center rounded border border-yeso bg-bronce px-4 text-base font-semibold text-yeso hover:bg-nogal"
+        className="flex min-h-12 items-center rounded border border-blanco bg-rojo-accion px-4 text-base font-semibold text-blanco hover:bg-negro"
       >
         WhatsApp
         {whatsapp.ejemplo && <PastillaEjemplo />}

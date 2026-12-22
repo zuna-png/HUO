@@ -1,16 +1,16 @@
-import CantoLuz from "@/components/CantoLuz";
 import Cta from "@/components/Cta";
+import LineaRoja from "@/components/LineaRoja";
 import PastillaEjemplo from "@/components/PastillaEjemplo";
 import { CTA_VISITA, INICIO, resolver } from "@/data/textos";
 import { PROMESA } from "@/lib/contacto";
 import { esProduccion } from "@/lib/entorno";
 
-type Material = "madera" | "piedra" | "nogal";
+type Material = "madera" | "piedra" | "negro";
 
 const MATERIALES: Record<Material, { fondo: string; veta: string; brillo: string }> = {
-  madera: { fondo: "bg-bronce", veta: "text-nogal", brillo: "text-laton" },
-  piedra: { fondo: "bg-cantera", veta: "text-tabaco", brillo: "text-bronce" },
-  nogal: { fondo: "bg-tabaco", veta: "text-nogal", brillo: "text-cantera" },
+  madera: { fondo: "bg-grafito", veta: "text-negro", brillo: "text-gris" },
+  piedra: { fondo: "bg-humo", veta: "text-grafito", brillo: "text-gris" },
+  negro: { fondo: "bg-gris", veta: "text-negro", brillo: "text-humo" },
 };
 
 /** Veta de tabla: líneas que ondulan y rodean un nudo. Determinista. */
@@ -58,7 +58,7 @@ export function Tabla({ material, necesita, className = "" }: { material: Materi
           />
         ))}
       </svg>
-      <figcaption className="absolute inset-x-1.5 bottom-1.5 rounded bg-yeso px-2 py-1.5 text-xs leading-snug text-nogal">
+      <figcaption className="absolute inset-x-1.5 bottom-1.5 rounded bg-blanco px-2 py-1.5 text-xs leading-snug text-negro">
         Foto pendiente: {necesita}
       </figcaption>
     </figure>
@@ -71,24 +71,24 @@ export default function Hero() {
 
   const botones = (
     <div className="mt-9 flex flex-col items-start gap-x-8 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-      <Cta href="/#visita" sobre="nogal">
+      <Cta href="/#visita" sobre="negro">
         {CTA_VISITA}
       </Cta>
-      <Cta href="/#showroom" sobre="nogal" variante="enlace">
+      <Cta href="/#showroom" sobre="negro" variante="enlace">
         {INICIO.conocer}
       </Cta>
     </div>
   );
-  const promesa = <p className="max-w-[24ch] [text-wrap:balance] font-display text-[1.75rem] leading-[1.25] text-cantera lg:text-[2rem]">{PROMESA}</p>;
+  const promesa = <p className="max-w-[24ch] [text-wrap:balance] font-display text-[1.75rem] leading-[1.25] text-blanco lg:text-[2rem]">{PROMESA}</p>;
   const lineaAnios = anios && (
-    <p className="mt-6 text-base text-cantera">
+    <p className="mt-6 text-base text-blanco">
       {anios.valor}
       {anios.pastilla && <PastillaEjemplo />}
     </p>
   );
 
   return (
-    <section id="inicio" aria-labelledby="inicio-titulo" className="sobre-nogal overflow-hidden">
+    <section id="inicio" aria-labelledby="inicio-titulo" className="sobre-negro overflow-hidden">
       <div className="mx-auto max-w-pagina px-5 pb-16 pt-12 lg:px-10 lg:pb-24 lg:pt-20">
         {conFotos ? (
           <>
@@ -105,18 +105,18 @@ export default function Hero() {
               <div className="grid grid-cols-3 items-end gap-2 sm:max-w-md sm:gap-3 lg:max-w-none">
                 <Tabla material="madera" necesita="tabla completa con veta a luz rasante" />
                 <Tabla material="piedra" necesita="superficie con detalle de canto" />
-                <Tabla material="nogal" necesita="ambiente con luz integrada" />
+                <Tabla material="negro" necesita="ambiente con luz integrada" />
               </div>
             </div>
-            {/* El canto queda justo bajo las tablas. */}
-            <CantoLuz className="mt-3 lg:ml-[calc((100%-4rem)*7/12+4rem)]" />
+            {/* La línea queda justo bajo las tablas. */}
+            <LineaRoja className="mt-3 lg:ml-[calc((100%-4rem)*7/12+4rem)]" />
           </>
         ) : (
           <>
             <h1 id="inicio-titulo" className="max-w-[17ch] text-[clamp(2.625rem,7.2vw,6rem)] leading-[1.05] tracking-[-0.015em] lg:pt-10">
               {INICIO.titulo}
             </h1>
-            <CantoLuz className="mt-10 lg:mt-14" />
+            <LineaRoja className="mt-10 lg:mt-14" />
             <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
               <div>
                 <p className="max-w-[52ch]">{INICIO.entrada}</p>

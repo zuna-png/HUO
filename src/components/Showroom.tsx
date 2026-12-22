@@ -21,10 +21,10 @@ export default function Showroom() {
             <h2 id="showroom-titulo" className="max-w-[16ch] text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.1]">
               {SHOWROOM.titulo}
             </h2>
-            <p className="mt-6 max-w-[54ch] text-xl leading-relaxed text-tabaco">{SHOWROOM.entrada}</p>
-            <ul className="mt-10 border-t border-nogal/20">
+            <p className="mt-6 max-w-[54ch] text-xl leading-relaxed text-grafito">{SHOWROOM.entrada}</p>
+            <ul className="mt-10 border-t border-gris/50">
               {puntos.map((p) => (
-                <li key={p.nombre} className="grid gap-x-8 gap-y-1 border-b border-nogal/20 py-5 md:grid-cols-[2fr_3fr]">
+                <li key={p.nombre} className="grid gap-x-8 gap-y-1 border-b border-gris/50 py-5 md:grid-cols-[2fr_3fr]">
                   <strong className="font-display text-2xl font-normal leading-tight">{p.nombre}</strong>
                   <p>
                     {p.valor}
@@ -40,8 +40,8 @@ export default function Showroom() {
         <h3 className="mt-20 text-3xl lg:mt-24 lg:text-4xl">{SHOWROOM.visitaTitulo}</h3>
         <ol className="mt-8 grid gap-8 md:grid-cols-3">
           {SHOWROOM.pasos.map((paso, i) => (
-            <li key={paso.nombre} className="border-t-2 border-bronce pt-5">
-              <span aria-hidden="true" className="font-display text-5xl leading-none text-bronce">
+            <li key={paso.nombre} className="border-t-2 border-rojo pt-5">
+              <span aria-hidden="true" className="font-display text-5xl leading-none text-rojo">
                 {i + 1}
               </span>
               <p className="mt-4">
@@ -52,7 +52,7 @@ export default function Showroom() {
           ))}
         </ol>
 
-        <div className="mt-16 grid gap-8 rounded bg-cantera px-6 py-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:px-12 lg:py-12">
+        <div className="mt-16 grid gap-8 rounded bg-humo px-6 py-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:px-12 lg:py-12">
           <div>
             <address className="max-w-[28ch] font-display text-3xl not-italic leading-snug lg:text-4xl">
               {hayDireccion ? direccion.valor : "En Guadalajara, previa cita"}
@@ -69,7 +69,7 @@ export default function Showroom() {
           <div className="flex flex-col items-start gap-x-8 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
             <Cta href="/#visita">{CTA_VISITA}</Cta>
             {hayDireccion && (
-              <a href={mapa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded font-medium text-bronce underline hover:decoration-2">
+              <a href={mapa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded font-medium text-rojo-accion underline hover:decoration-2">
                 {SHOWROOM.comoLlegar}
               </a>
             )}

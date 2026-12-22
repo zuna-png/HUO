@@ -18,7 +18,7 @@ export default function Nosotros() {
               {historia.pastilla && <PastillaEjemplo />}
             </p>
           )}
-          <p className="mt-8 max-w-[52ch] text-tabaco">{mostrar(NOSOTROS.historia) ? NOSOTROS.cierre : NOSOTROS.cierreAlterno}</p>
+          <p className="mt-8 max-w-[52ch] text-grafito">{mostrar(NOSOTROS.historia) ? NOSOTROS.cierre : NOSOTROS.cierreAlterno}</p>
         </div>
       </div>
     </section>

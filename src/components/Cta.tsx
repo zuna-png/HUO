@@ -3,20 +3,20 @@ import Link from "next/link";
 type Props = {
   href: string;
   children: React.ReactNode;
-  /** Fondo donde se coloca: el latón solo se usa sobre nogal; sobre claro, bronce. */
-  sobre?: "nogal" | "claro";
+  /** Fondo donde se coloca: el botón es rojo en ambos; cambian el hover y el enlace. */
+  sobre?: "negro" | "claro";
   variante?: "primario" | "enlace";
   className?: string;
 };
 
 const ESTILOS = {
   primario: {
-    nogal: "bg-laton text-nogal hover:bg-yeso",
-    claro: "bg-bronce text-yeso hover:bg-nogal",
+    negro: "bg-rojo-accion text-blanco hover:bg-blanco hover:text-negro",
+    claro: "bg-rojo-accion text-blanco hover:bg-negro",
   },
   enlace: {
-    nogal: "text-laton underline hover:decoration-2",
-    claro: "text-bronce underline hover:decoration-2",
+    negro: "text-blanco underline decoration-rojo hover:decoration-2",
+    claro: "text-rojo-accion underline hover:decoration-2",
   },
 };
 

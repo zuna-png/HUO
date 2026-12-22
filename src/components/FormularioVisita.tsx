@@ -46,10 +46,10 @@ const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_ter
 const SIN_CONEXION = "No pudimos enviar su solicitud. Revise su conexión e intente de nuevo.";
 
 const CAMPO =
-  "mt-1.5 block min-h-12 w-full min-w-0 rounded border-2 border-tabaco bg-yeso px-3 py-2 text-base text-nogal aria-[invalid=true]:border-nogal aria-[invalid=true]:shadow-[inset_6px_0_0_theme(colors.bronce)]";
+  "mt-1.5 block min-h-12 w-full min-w-0 rounded border-2 border-grafito bg-blanco px-3 py-2 text-base text-negro aria-[invalid=true]:border-rojo-accion aria-[invalid=true]:shadow-[inset_6px_0_0_theme(colors.rojo-accion)]";
 
 const BOTON =
-  "inline-flex min-h-11 w-full items-center justify-center rounded bg-bronce px-5 py-2.5 text-balance text-center font-semibold leading-snug text-yeso hover:bg-nogal sm:w-auto";
+  "inline-flex min-h-11 w-full items-center justify-center rounded bg-rojo-accion px-5 py-2.5 text-balance text-center font-semibold leading-snug text-blanco hover:bg-negro sm:w-auto";
 
 /** Lee ?linea= al montar y en cada navegación interna que la cambie. */
 function Prellenado({ alLeer }: { alLeer: (linea: string) => void }) {
@@ -177,7 +177,7 @@ export default function FormularioVisita() {
     const fecha = new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${datos.fecha}T00:00:00Z`));
     const enlace = enlaceWhatsApp(MENSAJES.trasFormulario(datos.nombre.trim(), fecha, datos.horario.toLowerCase()));
     return (
-      <div id="visita-exito" role="status" tabIndex={-1} className="rounded border-2 border-bronce p-6">
+      <div id="visita-exito" role="status" tabIndex={-1} className="rounded border-2 border-negro p-6">
         <p className="text-xl">Recibimos su solicitud. Un asesor le confirmará la fecha y el horario.</p>
         {enlace && (
           <p className="mt-5">
@@ -204,7 +204,7 @@ export default function FormularioVisita() {
 
   const error = (k: Clave) =>
     errores[k] && (
-      <p id={`${id(k)}-error`} className="mt-1.5 text-[0.9375rem] font-semibold text-bronce">
+      <p id={`${id(k)}-error`} className="mt-1.5 text-[0.9375rem] font-semibold text-rojo-accion">
         {errores[k]}
       </p>
     );
@@ -216,7 +216,7 @@ export default function FormularioVisita() {
   );
 
   const ayuda = (k: Clave, texto: string) => (
-    <p id={`${id(k)}-ayuda`} className="text-[0.9375rem] text-tabaco">
+    <p id={`${id(k)}-ayuda`} className="text-[0.9375rem] text-grafito">
       {texto}
     </p>
   );
@@ -279,10 +279,10 @@ export default function FormularioVisita() {
         </label>
       </div>
 
-      <p className="text-tabaco">Todos los campos son obligatorios.</p>
+      <p className="text-grafito">Todos los campos son obligatorios.</p>
 
       {resumen && Object.values(errores).some(Boolean) && (
-        <p role="alert" className="mt-4 rounded border-2 border-bronce px-4 py-3 font-medium">
+        <p role="alert" className="mt-4 rounded border-2 border-rojo-accion px-4 py-3 font-medium text-rojo-accion">
           {resumen}
         </p>
       )}
@@ -300,7 +300,7 @@ export default function FormularioVisita() {
         {texto(
           "fecha",
           // El icono del calendario recibe el foco dentro del campo y no pinta el suyo.
-          { type: "date", min: minima || undefined, className: `${CAMPO} focus-within:outline focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-bronce` },
+          { type: "date", min: minima || undefined, className: `${CAMPO} focus-within:outline focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-rojo-accion` },
           "A partir de mañana.",
         )}
 
@@ -317,7 +317,7 @@ export default function FormularioVisita() {
           </legend>
           <div className="mt-1.5 flex flex-wrap gap-3">
             {HORARIOS.map((h, i) => (
-              <label key={h} className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded border-2 border-tabaco px-4">
+              <label key={h} className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded border-2 border-grafito px-4">
                 <input
                   id={`${id("horario")}-${i}`}
                   type="radio"
@@ -326,7 +326,7 @@ export default function FormularioVisita() {
                   checked={datos.horario === h}
                   onChange={() => cambiar("horario", h)}
                   aria-describedby={describe("horario")}
-                  className="h-5 w-5 accent-bronce"
+                  className="h-5 w-5 accent-rojo-accion"
                 />
                 {h}
               </label>
@@ -343,11 +343,11 @@ export default function FormularioVisita() {
             type="checkbox"
             checked={datos.consentimiento}
             onChange={(e) => cambiar("consentimiento", e.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 accent-bronce"
+            className="mt-1 h-5 w-5 shrink-0 accent-rojo-accion"
           />
           <label htmlFor={id("consentimiento")}>
             Leí y acepto el{" "}
-            <a href="/aviso-de-privacidad" target="_blank" rel="noopener" className="text-bronce underline hover:decoration-2">
+            <a href="/aviso-de-privacidad" target="_blank" rel="noopener" className="text-rojo-accion underline hover:decoration-2">
               aviso de privacidad
             </a>{" "}
             (se abre en otra pestaña).
@@ -359,12 +359,12 @@ export default function FormularioVisita() {
       <Turnstile onToken={setToken} reinicio={reinicio} />
 
       {errorEnvio && (
-        <p id="visita-error" role="alert" tabIndex={-1} className="mt-6 rounded border-2 border-bronce px-4 py-3 font-medium">
+        <p id="visita-error" role="alert" tabIndex={-1} className="mt-6 rounded border-2 border-rojo-accion px-4 py-3 font-medium text-rojo-accion">
           {errorEnvio}
         </p>
       )}
 
-      <p id="visita-reserva" className="mt-6 text-tabaco">
+      <p id="visita-reserva" className="mt-6 text-grafito">
         Esta solicitud todavía no reserva la fecha: un asesor de {marca.valor} se la confirmará.
       </p>
 

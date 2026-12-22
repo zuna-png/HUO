@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import Cta from "@/components/Cta";
-import Logo from "@/components/Logo";
 import { marca } from "@/lib/contacto";
 
 const ENLACES = [
@@ -12,16 +12,16 @@ const ENLACES = [
 
 export default function Nav() {
   return (
-    <header className="sobre-nogal sticky top-0 z-40 border-b border-yeso/15">
+    <header className="sticky top-0 z-40 border-b border-gris/40 bg-blanco text-negro">
       <a
         href="#contenido"
-        className="sr-only rounded bg-yeso px-4 py-2 text-nogal focus:not-sr-only focus:px-4 focus:py-2 focus:absolute focus:left-3 focus:top-3 focus:z-10"
+        className="sr-only rounded bg-negro px-4 py-2 text-blanco focus:not-sr-only focus:px-4 focus:py-2 focus:absolute focus:left-3 focus:top-3 focus:z-10"
       >
         Saltar al contenido
       </a>
       <div className="mx-auto flex max-w-pagina flex-wrap items-center justify-between gap-x-10 px-5 pt-3 md:flex-nowrap md:py-3 lg:px-10">
         <Link href="/" className="flex min-h-11 items-center rounded">
-          <Logo />
+          <Image src="/img/huo-logo.png" alt="HUO Soluciones en Acabados" width={181} height={128} unoptimized loading="eager" className="h-14 w-auto" />
         </Link>
         {/* En móvil los enlaces bajan a una segunda fila; el botón queda siempre arriba. */}
         <nav aria-label="Principal" className="order-last w-full md:order-none md:ml-auto md:w-auto">
@@ -35,7 +35,7 @@ export default function Nav() {
             ))}
           </ul>
         </nav>
-        <Cta href="/#visita" sobre="nogal" className="text-base">
+        <Cta href="/#visita" className="text-base">
           Agende una visita
         </Cta>
       </div>

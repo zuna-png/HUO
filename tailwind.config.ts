@@ -8,13 +8,13 @@ const config: Config = {
       transparent: "transparent",
       current: "currentColor",
       inherit: "inherit",
-      nogal: "#2E1F17",
-      yeso: "#F4EDE3",
-      cantera: "#E4D7C5",
-      tabaco: "#6A5646",
-      bronce: "#6F4F1F",
-      laton: "#C39A58",
-      luz: "#FFD59A",
+      negro: "#231F20",
+      blanco: "#FFFFFF",
+      humo: "#F2F2F2",
+      grafito: "#5A5C5F",
+      gris: "#8F9194", // solo líneas, bordes y detalles decorativos
+      rojo: "#FF0000", // logo, línea firma y detalles grandes
+      "rojo-accion": "#DF0000", // botones, enlaces, errores y foco
     },
     borderRadius: { none: "0", DEFAULT: "2px" },
     extend: {

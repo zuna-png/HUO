@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --foco: theme("colors.bronce");
+    --foco: theme("colors.rojo-accion");
   }
 
-  /* Todo bloque con fondo nogal lleva esta clase: ajusta texto y foco. */
-  .sobre-nogal {
-    --foco: theme("colors.laton");
-    @apply bg-nogal text-yeso;
+  /* Todo bloque con fondo negro lleva esta clase: ajusta texto y foco. */
+  .sobre-negro {
+    --foco: theme("colors.blanco");
+    @apply bg-negro text-blanco;
   }
 
   html {
@@ -20,19 +20,19 @@
     scroll-padding-top: 7.5rem;
     /* En móvil, deja libre la franja del botón flotante de WhatsApp al enfocar. */
     scroll-padding-bottom: 6rem;
-    caret-color: theme("colors.bronce");
-    scrollbar-color: theme("colors.tabaco") theme("colors.yeso");
+    caret-color: theme("colors.rojo-accion");
+    scrollbar-color: theme("colors.grafito") theme("colors.blanco");
   }
 
   @screen md {
     html {
-      scroll-padding-top: 5rem;
+      scroll-padding-top: 5.5rem;
       scroll-padding-bottom: 0;
     }
   }
 
   body {
-    @apply bg-yeso font-sans text-[1.0625rem] leading-[1.6] text-nogal antialiased lg:text-lg lg:leading-[1.6];
+    @apply bg-blanco font-sans text-[1.0625rem] leading-[1.6] text-negro antialiased lg:text-lg lg:leading-[1.6];
   }
 
   h1,
@@ -58,34 +58,31 @@
   }
 
   ::selection {
-    background: theme("colors.laton");
-    color: theme("colors.nogal");
+    background: theme("colors.rojo-accion");
+    color: theme("colors.blanco");
   }
 }
 
 @layer components {
-  /* Firma "canto de luz": el único movimiento del sitio. Se enciende una vez al cargar. */
-  .canto-luz {
+  /* Firma "línea roja": el único movimiento del sitio. Se enciende una vez al cargar. */
+  .linea-roja {
     height: 2px;
-    background: theme("colors.luz");
-    box-shadow:
-      0 2px 6px theme("colors.luz / 55%"),
-      0 8px 24px 2px theme("colors.luz / 28%");
+    background: theme("colors.rojo");
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .canto-luz {
+    .linea-roja {
       animation: encender 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
     }
   }
 
   @keyframes encender {
     from {
-      clip-path: inset(-2rem 100% -3rem -2rem);
+      clip-path: inset(0 100% 0 0);
       opacity: 0.2;
     }
     to {
-      clip-path: inset(-2rem -2rem -3rem -2rem);
+      clip-path: inset(0);
       opacity: 1;
     }
   }

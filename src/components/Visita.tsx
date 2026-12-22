@@ -33,7 +33,7 @@ export default function Visita() {
           <h2 id="visita-titulo" className="max-w-[14ch] text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.1]">
             {VISITA.titulo}
           </h2>
-          <p className="mt-6 max-w-[44ch] text-xl leading-relaxed text-tabaco">{VISITA.entrada}</p>
+          <p className="mt-6 max-w-[44ch] text-xl leading-relaxed text-grafito">{VISITA.entrada}</p>
         </div>
         <div className="min-w-0">
           {avisoBloqueaFormulario() ? <SinFormulario /> : <FormularioVisita />}

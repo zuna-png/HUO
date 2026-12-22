@@ -41,11 +41,11 @@ export default function Footer() {
 
   return (
     // El relleno inferior deja sitio al botón flotante de WhatsApp.
-    <footer className="sobre-nogal pb-24">
+    <footer className="sobre-negro pb-24">
       <div className="mx-auto max-w-pagina px-5 pt-16 lg:px-10 lg:pt-24">
         <p className="max-w-[18ch] font-display text-4xl leading-[1.15] lg:text-5xl">{PROMESA}</p>
 
-        <div className="mt-12 grid gap-10 border-t border-yeso/20 pt-10 md:grid-cols-[1fr_2fr_1.5fr] lg:mt-16">
+        <div className="mt-12 grid gap-10 border-t border-gris/40 pt-10 md:grid-cols-[1fr_2fr_1.5fr] lg:mt-16">
           <div>
             <Logo className="text-4xl" />
           </div>
