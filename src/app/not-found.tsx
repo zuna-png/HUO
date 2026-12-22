@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 
 const ENLACE = "underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
+
+// openGraph y twitter en null: la 404 no hereda el og:url "/" del inicio. Next agrega el noindex.
+export const metadata: Metadata = {
+  title: "Página no encontrada | HUO",
+  openGraph: null,
+  twitter: null,
+};
 
 export default function NotFound() {
   return (

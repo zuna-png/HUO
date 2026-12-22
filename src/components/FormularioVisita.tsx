@@ -96,6 +96,20 @@ export default function FormularioVisita() {
     if (window.location.hash === "#visita") formulario.current?.focus({ preventScroll: true });
   }, []);
 
+  // Repetir el mismo enlace no cambia la URL: se vuelve a preseleccionar al pulsarlo.
+  useEffect(() => {
+    const alPulsar = (e: MouseEvent) => {
+      const enlace = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href*="linea="]') : null;
+      const linea = enlace && new URL(enlace.href).searchParams.get("linea");
+      if (!linea) return;
+      prellenar(linea);
+      // Con el mismo enlace la URL no cambia y no hay navegación: se baja a la sección a mano.
+      requestAnimationFrame(() => document.getElementById("visita")?.scrollIntoView({ block: "start" }));
+    };
+    document.addEventListener("click", alPulsar);
+    return () => document.removeEventListener("click", alPulsar);
+  }, [prellenar]);
+
   const cambiar = <K extends keyof Visita>(k: K, v: Visita[K]) => {
     setDatos((p) => ({ ...p, [k]: v }));
     setErrores((p) => ({ ...p, [k]: undefined }));
@@ -362,6 +376,9 @@ export default function FormularioVisita() {
       >
         {estado === "enviando" ? "Enviando…" : "Solicitar visita"}
       </button>
+      <noscript>
+        <p className="mt-3 font-medium">Para enviar la solicitud, active JavaScript o llámenos para agendar.</p>
+      </noscript>
     </form>
   );
 }

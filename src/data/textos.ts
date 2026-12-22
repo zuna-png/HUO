@@ -1,5 +1,6 @@
 // Textos v1 (PLAN.md, sección 5), copiados literalmente.
 // ejemplo: true = sin confirmar. En producción se usa el alterno o se oculta (ver resolver()).
+import { avisoBloqueaFormulario } from "@/lib/aviso";
 import { marca, mostrar, type Dato } from "@/lib/contacto";
 import { esProduccion } from "@/lib/entorno";
 import { LINEAS, LINEAS_CONFIRMADAS } from "@/lib/visita";
@@ -36,7 +37,7 @@ export const SHOWROOM = {
   ],
   visitaTitulo: "Cómo es la visita",
   pasos: [
-    { nombre: "Solicite su fecha.", texto: "Cuéntenos quién es usted y qué espacio está proyectando." },
+    { nombre: avisoBloqueaFormulario() ? "Acuerde su fecha." : "Solicite su fecha.", texto: "Cuéntenos quién es usted y qué espacio está proyectando." },
     { nombre: `${marca.valor} le confirma.`, texto: "Un asesor acuerda con usted día y horario." },
     {
       nombre: "Recorra el showroom.",
@@ -106,7 +107,11 @@ export const PREGUNTAS = {
     },
     {
       pregunta: "¿Mi solicitud ya reserva la fecha?",
-      respuesta: firme(`No todavía. Usted propone fecha y horario, y ${marca.valor} se los confirma.`),
+      respuesta: firme(
+        avisoBloqueaFormulario()
+          ? "No todavía. Usted acuerda fecha y horario con un asesor por teléfono o WhatsApp."
+          : `No todavía. Usted propone fecha y horario, y ${marca.valor} se los confirma.`,
+      ),
     },
     { pregunta: "¿Puedo asistir con mi cliente?", respuesta: porConfirmar("Sí. Indíquelo al confirmar su cita.") },
     {
@@ -128,5 +133,5 @@ export const PREGUNTAS = {
 
 export const VISITA = {
   titulo: CTA_VISITA,
-  entrada: `Cuéntenos de su proyecto y proponga una fecha. Un asesor de ${marca.valor} le confirmará la visita.`,
+  entrada: `Cuéntenos de su proyecto y ${avisoBloqueaFormulario() ? "acordemos" : "proponga"} una fecha. Un asesor de ${marca.valor} le confirmará la visita.`,
 };

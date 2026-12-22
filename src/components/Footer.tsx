@@ -50,7 +50,8 @@ export default function Footer() {
             <Logo className="text-4xl" />
           </div>
           <div>
-            <h2 className="text-2xl">Showroom</h2>
+            {/* Sin dirección, el alterno ya empieza con "Showroom": se omite el título. */}
+            {mostrar(direccion) && <h2 className="text-2xl">Showroom</h2>}
             <address className="mt-3 max-w-[32ch] not-italic">
               <Valor dato={direccion} alterno={ALTERNOS.direccion} />
             </address>

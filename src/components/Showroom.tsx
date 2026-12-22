@@ -55,13 +55,16 @@ export default function Showroom() {
         <div className="mt-16 grid gap-8 rounded bg-cantera px-6 py-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:px-12 lg:py-12">
           <div>
             <address className="max-w-[28ch] font-display text-3xl not-italic leading-snug lg:text-4xl">
-              {hayDireccion ? direccion.valor : ALTERNOS.direccion}
+              {hayDireccion ? direccion.valor : "En Guadalajara, previa cita"}
               {hayDireccion && direccion.ejemplo && <PastillaEjemplo />}
             </address>
-            <p className="mt-4">
-              {mostrar(horario) ? horario.valor : ALTERNOS.horario}
-              {mostrar(horario) && horario.ejemplo && <PastillaEjemplo />}
-            </p>
+            {/* Sin dirección, el texto de respaldo ya dice "previa cita": no se repite. */}
+            {(hayDireccion || mostrar(horario)) && (
+              <p className="mt-4">
+                {mostrar(horario) ? horario.valor : ALTERNOS.horario}
+                {mostrar(horario) && horario.ejemplo && <PastillaEjemplo />}
+              </p>
+            )}
           </div>
           <div className="flex flex-col items-start gap-x-8 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
             <Cta href="/#visita">{CTA_VISITA}</Cta>

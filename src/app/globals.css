@@ -18,6 +18,8 @@
     text-size-adjust: 100%;
     /* Alto del menú fijo, para que las anclas no queden debajo. */
     scroll-padding-top: 7.5rem;
+    /* En móvil, deja libre la franja del botón flotante de WhatsApp al enfocar. */
+    scroll-padding-bottom: 6rem;
     caret-color: theme("colors.bronce");
     scrollbar-color: theme("colors.tabaco") theme("colors.yeso");
   }
@@ -25,6 +27,7 @@
   @screen md {
     html {
       scroll-padding-top: 5rem;
+      scroll-padding-bottom: 0;
     }
   }
 
