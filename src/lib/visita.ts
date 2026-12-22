@@ -1,5 +1,6 @@
 // Formulario de visita al showroom: tipos, opciones y validación compartida
 // entre el formulario (cliente) y /api/visita (servidor). Sin dependencias de servidor.
+import { esProduccion } from "@/lib/entorno";
 
 export const PERFILES = [
   "Arquitecto(a)",
@@ -22,6 +23,15 @@ export const LINEAS = [
   "Carpintería fina",
   "Aún no lo sé",
 ] as const;
+
+/** Líneas que el cliente ya confirmó. Hoy ninguna. */
+export const LINEAS_CONFIRMADAS: ReadonlySet<(typeof LINEAS)[number]> = new Set<(typeof LINEAS)[number]>();
+
+/** Opciones que se ofrecen y se aceptan: en producción, solo las confirmadas y "Aún no lo sé". */
+export function lineasVisibles(): readonly (typeof LINEAS)[number][] {
+  if (!esProduccion()) return LINEAS;
+  return LINEAS.filter((l) => l === "Aún no lo sé" || LINEAS_CONFIRMADAS.has(l));
+}
 
 export const HORARIOS = ["Por la mañana", "Por la tarde"] as const;
 
@@ -115,7 +125,7 @@ export function validarVisita(datos: Partial<Record<keyof Visita, unknown>>): Er
   if (t("ciudad").length < 2) e.ciudad = "Escriba su ciudad.";
   if (!enLista(PERFILES, t("perfil"))) e.perfil = "Elija su perfil.";
   if (!enLista(ESPACIOS, t("espacio"))) e.espacio = "Elija el tipo de espacio.";
-  if (!enLista(LINEAS, t("linea"))) e.linea = "Elija la línea de interés.";
+  if (!enLista(lineasVisibles(), t("linea"))) e.linea = "Elija la línea de interés.";
   if (!esFecha(t("fecha")) || t("fecha") < fechaMinima()) e.fecha = "Elija una fecha a partir de mañana.";
   if (!enLista(HORARIOS, t("horario"))) e.horario = "Elija un horario preferido.";
   if (datos.consentimiento !== true) e.consentimiento = "Acepte el aviso de privacidad para continuar.";
