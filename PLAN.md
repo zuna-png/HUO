@@ -416,7 +416,7 @@ Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Doc
 | D6 | Lynx como "subsidiaria" e instalador | No nombrarlo ni enlazarlo; decir "taller propio". Enlazarlo desde un showroom con venta directa puede contradecir el canal protegido de LYNX |
 | D7 | **Decidida por el usuario (22-dic):** negro, blanco y rojo, con el logo a color | Aplicada; ver 4.1 |
 | D8 | Publicar dirección y teléfono del sitio actual si el cliente no responde | Solo con su confirmación por escrito |
-| D9 | Wilsonart o Ralph Wilson | No nombrar marca |
+| D9 | Wilsonart o Ralph Wilson | **Decidida por el usuario (22-dic):** "Ralph Wilson", igual que en LADE. Hoy el sitio no nombra marcas; si se nombran, se usa ese nombre |
 
 ### 9.2 Si el cliente no entrega a tiempo
 
