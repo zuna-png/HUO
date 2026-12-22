@@ -16,7 +16,7 @@ Fuentes: *Estrategias de marca, versión final* (secciones 1, 4.2.1 y 6.2), `../
 | Hallazgo | Consecuencia para el sitio nuevo |
 |---|---|
 | Se presenta como "HUO Soluciones en Acabados S.A. de C.V.", distribuidor de materiales. No dice "Huerta y Compañía", ni "casi 100 años", ni nada premium | El posicionamiento de showroom es nuevo. El nombre está por decidir |
-| Logotipo rojo y negro (`/img/logo.png`, 181 x 128) | El rojo es territorio de LADE. Ver 4.1 |
+| Logotipo rojo y negro (`/img/logo.png`, 181 x 128) | Se conserva: el sitio nuevo usa negro, blanco y rojo, y el logo a color (decisión del usuario, 22-dic). Ver 4.1 |
 | Sin robots.txt ni sitemap; las URL inexistentes responden 200; descripciones vacías; sin JSON-LD | Todo el SEO base se hace desde cero |
 | Universal Analytics (ya no procesa datos) | No se migra |
 | Formulario de tres campos sin consentimiento; sin WhatsApp, horario ni "previa cita" | Conversión nueva |
@@ -26,7 +26,7 @@ Fuentes: *Estrategias de marca, versión final* (secciones 1, 4.2.1 y 6.2), `../
 
 Publicado en el sitio actual, por confirmar: Av. Niños Héroes 1880, Col. Americana, 44160 Guadalajara; tel. (33) 3812 2444; contacto@huosoluciones.com.
 
-**Rescatar:** dirección y teléfono, fotos del showroom (con permiso), la idea de garantía de producto e instalación. **Descartar:** catálogo por subpáginas de Rehau, paleta, tipografías y analítica actuales.
+**Rescatar:** dirección y teléfono, fotos del showroom (con permiso), la idea de garantía de producto e instalación. **Rescatar también:** los colores (negro, blanco y rojo) y el logotipo. **Descartar:** catálogo por subpáginas de Rehau, tipografías y analítica actuales.
 
 ### 1.2 Estrategia de marca
 - Prestigio clásico, solidez técnica y calidez humana. El showroom es el ancla y el taller propio, la ventaja.
@@ -125,27 +125,29 @@ Las URL inexistentes deben responder 404 real.
 
 ---
 
-## 4. Dirección visual: "luz sobre la materia"
+## 4. Dirección visual: negro, blanco y rojo
 
 Sale de lo que HUO tiene y las otras marcas no: vetas reales en tablas de gran formato, herrajes y luz integrada en el mueble. Referencia de método: skill `frontend-design`.
 
-### 4.1 Paleta
+### 4.1 Paleta (decidida por el usuario el 22-dic; reemplaza la paleta café)
 
 | Token | Hex | Uso |
 |---|---|---|
-| `nogal` | `#2E1F17` | fondo de hero, líneas y pie; texto sobre claro (`#showroom` va en yeso para separarse del hero) |
-| `yeso` | `#F4EDE3` | fondo principal claro; texto sobre nogal |
-| `cantera` | `#E4D7C5` | bandas alternas (piedra de Guadalajara) |
-| `tabaco` | `#6A5646` | texto secundario sobre claro |
-| `bronce` | `#6F4F1F` | enlaces y botones sobre claro |
-| `laton` | `#C39A58` | acciones y detalles **solo sobre nogal** |
-| `luz` | `#FFD59A` | únicamente la línea de luz; nunca como texto corrido |
+| `negro` | `#231F20` | hero, líneas y pie; texto sobre claro |
+| `blanco` | `#FFFFFF` | fondo principal y barra superior; texto sobre negro |
+| `humo` | `#F2F2F2` | bandas alternas |
+| `grafito` | `#5A5C5F` | texto secundario sobre claro; bordes de campos |
+| `gris` | `#8F9194` | solo líneas, bordes y detalles decorativos; nunca texto |
+| `rojo` | `#FF0000` | logo, línea firma, números grandes y detalles; texto solo desde 32 px |
+| `rojo-accion` | `#DF0000` | botones, enlaces sobre claro, errores y foco sobre claro |
 
-Contraste calculado: nogal/yeso 13.6; nogal/cantera 11.2; tabaco/yeso 6.0; tabaco/cantera 4.9; bronce/yeso 6.4; bronce/cantera 5.3; latón/nogal 6.1. Todos pasan AA.
+Sobre negro, los enlaces son blancos con subrayado rojo y el foco es blanco.
 
-Diferencia: sin rojo ni hueso (LADE), sin blancos minerales, grises fríos ni verde quirófano (LYNX).
+Contraste calculado: negro/blanco 16.3; negro/humo 14.6; grafito/blanco 6.7; grafito/humo 6.0; rojo-accion/blanco 5.1; rojo-accion/humo 4.5 (4.53); blanco/rojo-accion 5.1; rojo/negro 4.1 y rojo/blanco 4.0 (solo texto grande o elementos gráficos).
 
-**Logotipo:** el actual es rojo y negro. En el sitio se usa a una tinta (yeso sobre nogal). Si no llega el vector a una tinta, palabra "HUO" compuesta en la tipografía de títulos como marcador; no se redibuja el monograma.
+**Diferenciación:** el rojo de HUO queda muy cerca del de LADE (`#FF1D2A`). La separación descansa ahora en el negro como fondo dominante (LADE usa hueso), la tipografía Caslon, el logotipo y la composición. LYNX (blancos minerales, grises fríos, verde quirófano) sigue distinta.
+
+**Logotipo:** se usa a color, tal como es hoy (`public/img/huo-logo.png`), sobre la barra blanca, a 56 px de alto. No se redibuja, recolorea ni recorta, y no va sobre negro porque su texto es negro: en el pie y la imagen OG se usa la palabra "HUO" hasta tener la versión en blanco. Pedir al cliente el vector, de preferencia con una versión horizontal: en la barra, "en acabados" apenas se lee. El logotipo dice "Soluciones en Acabados" y no "HUO" (ver D5).
 
 ### 4.2 Tipografía (Google Fonts, licencia OFL)
 - Títulos: **Libre Caslon Display** (400). Carácter clásico de imprenta, acorde con el legado.
@@ -158,7 +160,7 @@ Ninguna repite las de LADE (League Spartan, Inter Tight) ni las de LYNX (Mona Sa
 - Alineado a la izquierda, asimétrico, con fotos altas en proporción de tabla (aprox. 2:5).
 - Las líneas se presentan como muestrario en filas (nombre grande, texto, muestra de material), no como seis tarjetas iguales.
 - Bordes casi rectos (2 px), sin sombras genéricas ni degradados decorativos.
-- **Firma:** un "canto de luz", línea cálida de 2 px con halo suave bajo las tablas del hero y en la fila activa de Líneas. Se enciende una sola vez al cargar; con `prefers-reduced-motion` aparece fija. Es el único movimiento.
+- **Firma:** la "línea roja", de 2 px y sin halo, bajo las tablas del hero y en la fila activa de Líneas. Se enciende una sola vez al cargar; con `prefers-reduced-motion` aparece fija. Es el único movimiento.
 
 ```
 Escritorio                                Móvil
@@ -168,7 +170,7 @@ Escritorio                                Móvil
 | Titular en        |  |  |  |  |  ||     | Promesa     |
 | Caslon            |t1|  |t2|  |t3||     | [Agende]    |
 | Promesa           |  |  |  |  |  ||     | |t1|t2|t3|  |
-| [Agende] enlace   ====luz=====    |     | ====luz==== |
+| [Agende] enlace   ====línea===    |     | ===línea=== |
 +-----------------------------------+     +-------------+
 ```
 
@@ -364,7 +366,7 @@ Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Doc
 
 **E2. minion-frontend · Tokens, fuentes y estructura**
 - Después de 1. Paralelo con: 3 y 4.
-- Archivos: `tailwind.config.ts`, `src/app/{layout.tsx,page.tsx,globals.css}`, `src/components/{Nav,Footer,Logo,Cta,CantoLuz,PastillaEjemplo,WhatsAppFlotante}.tsx`, `src/lib/{contacto.ts,whatsapp.ts}`.
+- Archivos: `tailwind.config.ts`, `src/app/{layout.tsx,page.tsx,globals.css}`, `src/components/{Nav,Footer,Logo,Cta,CantoLuz,PastillaEjemplo,WhatsAppFlotante}.tsx` (`CantoLuz` pasó a `LineaRoja` con la paleta del 22-dic), `src/lib/{contacto.ts,whatsapp.ts}`.
 - Encargo: aplicar 3.1, 3.3 y 4. Fuentes con `next/font/google`. `contacto.ts` con cada dato y su marca `ejemplo`; en producción (`esProduccion()` de `src/lib/entorno.ts`, que crea E3) lo marcado no se muestra; si E3 no terminó, dejar la importación acordada `esProduccion` de `@/lib/entorno`. Leer `/Users/eduardonavarro/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1/skills/frontend-design/SKILL.md` e `/Users/eduardonavarro/.claude/skills/impeccable/reference/craft-floor.md`, sin `init` ni hooks.
 - Listo cuando: menú y pie responden en 360 px y 1440 px, foco visible y colores solo por token.
 - Depende del cliente: logotipo, WhatsApp, teléfono, correo, dirección (todo con marcador).
@@ -412,7 +414,7 @@ Reglas comunes a todos los encargos: trabajar solo en `/Users/eduardonavarro/Doc
 | D4 | La promesa oficial va de tú ("tus espacios") y HUO habla de usted | Mantenerla literal como firma; confirmar con el cliente |
 | D5 | Nombre: "HUO", "Huerta y Compañía" o "HUO Soluciones en Acabados" | "HUO" en el sitio; razón social legal en el aviso |
 | D6 | Lynx como "subsidiaria" e instalador | No nombrarlo ni enlazarlo; decir "taller propio". Enlazarlo desde un showroom con venta directa puede contradecir el canal protegido de LYNX |
-| D7 | Logotipo rojo frente a la diferenciación con LADE | Usarlo a una tinta |
+| D7 | **Decidida por el usuario (22-dic):** negro, blanco y rojo, con el logo a color | Aplicada; ver 4.1 |
 | D8 | Publicar dirección y teléfono del sitio actual si el cliente no responde | Solo con su confirmación por escrito |
 | D9 | Wilsonart o Ralph Wilson | No nombrar marca |
 
@@ -422,7 +424,7 @@ Los 14 puntos indispensables de `HUO-pendientes.txt`. El 26-dic-2026 es **sábad
 
 | Punto indispensable | Si falta | ¿Detiene el 5-ene? |
 |---|---|---|
-| Logotipo | "HUO" tipográfico | No, con OK del usuario |
+| Logotipo vectorial | Se usa el PNG del sitio actual (181 x 128) | No |
 | Nombre de marca | "HUO" | No |
 | Venta directa o canal | Textos neutros | No |
 | Formulario o reserva | Formulario | No |
