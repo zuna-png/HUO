@@ -292,6 +292,8 @@ Las líneas, la dirección y la trayectoria se añaden al confirmarse.
 
 ### 6.3 JSON-LD (`@graph` con `@id`)
 
+El grafo y el canonical `/` se declaran en `src/app/page.tsx`, no en el layout: el aviso y la 404 no muestran las preguntas. El aviso lleva solo su `BreadcrumbList` y su canonical.
+
 Tipo de negocio: **`HomeAndConstructionBusiness`**, no `Store`. La conversión es una visita con asesoría más instalación, sin carrito ni precios; `Store` afirmaría venta al menudeo, que depende de una decisión pendiente. El elegido es válido con cualquiera de los dos modelos.
 
 | Nodo | Contenido | Si falta confirmar |
@@ -437,7 +439,16 @@ Los 14 puntos indispensables de `HUO-pendientes.txt`. El 26-dic-2026 es **sábad
 
 El botón principal en la versión sin formulario conserva su texto y abre teléfono o WhatsApp.
 
+**Candado del aviso (bloqueo de lanzamiento, E11).** En producción el formulario hoy pide aceptar un aviso que todavía dice "en actualización". No se publica así. Mientras falten razón social, RFC, domicilio, contacto ARCO o la revisión legal, en producción `#visita` no muestra el formulario (ofrece teléfono o WhatsApp confirmados) y `/api/visita` responde 503. Si además no hay teléfono ni WhatsApp confirmados, el sitio no tiene forma de contacto y **no se publica**.
+
+**E11. minion-integraciones · Candado del aviso** (después de E8 y E9; antes de E10)
+- Archivos: `src/lib/aviso.ts`, `src/app/aviso-de-privacidad/page.tsx`, `src/components/Visita.tsx`, `src/app/api/visita/route.ts`.
+- Encargo: mover la constante `AVISO` y la condición `completo` a `src/lib/aviso.ts`; usarla en los tres sitios como describe el párrafo anterior, con `esProduccion()`. Texto sin formulario: "Agende su visita por teléfono o WhatsApp." Vista previa y desarrollo no cambian.
+- Listo cuando: build de producción (en una copia) con aviso incompleto no contiene el formulario y la API responde 503; en vista previa el formulario sigue funcionando.
+- Depende del cliente: datos legales y revisión para levantar el candado.
+
 ### 9.3 Otros riesgos
+- La revisión legal del aviso debe usar la ley de datos personales vigente (hubo una nueva LFPDPPP en 2025; no verificado en esta revisión) y decidir si conocer el origen de las solicitudes es finalidad secundaria.
 - Calendario corto y con festivos: la revisión del cliente puede no ocurrir antes del 5.
 - Sin fotos, un showroom premium se percibe vacío. Pedir al menos permiso sobre las actuales.
 - Afirmaciones técnicas (garantías de hasta 25 años, resistencia al rayado, mantenimiento) necesitan ficha; no se publican cifras sin ella.
