@@ -87,14 +87,14 @@ Menú: Showroom · Líneas · Taller · HUO · **Agende una visita** (en móvil,
 | Ciudad | texto |
 | Su perfil | Arquitecto(a) · Interiorista · Carpintero · Constructora · Proyecto residencial propio · Otro |
 | Tipo de espacio | Residencial · Oficinas · Hotel · Restaurante · Salud · Comercio · Otro |
-| Línea de interés | las seis líneas · Aún no lo sé |
+| Línea de interés | las seis líneas · Aún no lo sé. En producción, solo las confirmadas; si no hay ninguna, el campo no se muestra y se envía "Aún no lo sé" |
 | Fecha preferida | fecha, a partir de mañana |
 | Horario preferido | Por la mañana · Por la tarde |
 | Consentimiento | casilla con enlace al aviso |
 
 Son más campos que en los comparables; se justifican porque el PDF pide perfil, ciudad y proyecto para asignar el lead. Ocultos: `web` (trampa para bots), UTM, página y referente.
 
-Éxito: "Recibimos su solicitud. Un asesor le confirmará la fecha y el horario." y botón opcional "Continuar por WhatsApp". La visita **no** queda reservada hasta que HUO la confirme, y el texto lo dice. Sin prometer tiempos de respuesta hasta que el cliente los confirme.
+Éxito: "Recibimos su solicitud. Un asesor le confirmará la fecha y el horario." y botón opcional "Continuar por WhatsApp". La visita **no** queda reservada hasta que HUO la confirme. Texto junto al botón: "Esta solicitud todavía no reserva la fecha: un asesor de HUO se la confirmará." Sin prometer tiempos de respuesta hasta que el cliente los confirme.
 
 ### 3.3 WhatsApp
 - General: `Hola, me gustaría agendar una visita de diseño en el showroom de HUO.`
@@ -133,7 +133,7 @@ Sale de lo que HUO tiene y las otras marcas no: vetas reales en tablas de gran f
 
 | Token | Hex | Uso |
 |---|---|---|
-| `nogal` | `#2E1F17` | fondo de hero, showroom y pie; texto sobre claro |
+| `nogal` | `#2E1F17` | fondo de hero, líneas y pie; texto sobre claro (`#showroom` va en yeso para separarse del hero) |
 | `yeso` | `#F4EDE3` | fondo principal claro; texto sobre nogal |
 | `cantera` | `#E4D7C5` | bandas alternas (piedra de Guadalajara) |
 | `tabaco` | `#6A5646` | texto secundario sobre claro |
@@ -176,7 +176,7 @@ Escritorio                                Móvil
 - Luz natural o lateral rasante que revele la veta; temperatura cálida; sin filtros ni retoque de color.
 - Tres planos: ambiente habitado, tabla completa y detalle de canto, herraje o luz.
 - Sin fotos de banco ni imágenes generadas presentadas como obra o showroom de HUO.
-- Sin fotos aprobadas: paneles de color de la paleta rotulados "Foto pendiente: {qué se necesita}", solo en vista previa. En producción la composición queda tipográfica.
+- Sin fotos aprobadas: paneles de color de la paleta rotulados "Foto pendiente: {qué se necesita}", solo en vista previa. En producción la composición queda tipográfica; las vetas y muestras dibujadas tampoco se publican, para que no se tomen por material real.
 - Mínimos: 1600 px de ancho (2400 px el hero), `next/image` con AVIF/WebP, sin carga diferida en la imagen principal.
 
 ---
@@ -212,7 +212,7 @@ La marca se escribe "HUO" y vive en una sola constante. No se nombra ninguna mar
 - **H2:** ¿Qué puede resolver con HUO?
 - Entrada: Más que superficies: los materiales, el herraje y la luz que convierten un mueble en una pieza de diseño.
 
-Las seis son **[E]** hasta que el cliente confirme las líneas. Alterno: solo se muestran las confirmadas.
+Las seis son **[E]** hasta que el cliente confirme las líneas. Alterno: solo se muestran las confirmadas (única fuente: `LINEAS_CONFIRMADAS` en `src/lib/visita.ts`). Mientras no estén confirmadas herrajes e iluminación, la entrada es: "Cada proyecto es distinto. En la visita, un asesor revisa con usted qué acabados convienen a su espacio."
 
 | Línea | Texto |
 |---|---|
@@ -234,9 +234,10 @@ Botón por fila: "Ver esta línea en el showroom".
 ### `#nosotros`
 - **H2:** Un legado que se reconoce en los detalles
 - **[E]** Huerta y Compañía acompaña desde hace casi un siglo a arquitectos, interioristas, carpinteros y familias. (alterno: "HUO acompaña a arquitectos, interioristas, carpinteros y familias en la elección de sus acabados.")
-- Esa trayectoria se traduce en algo concreto: escuchar antes de recomendar, hablar con precisión técnica y recibir a cada visitante como anfitriones.
+- Esa trayectoria se traduce en algo concreto: escuchar antes de recomendar, hablar con precisión técnica y recibir a cada visitante como anfitriones. (alterno, si no se publica la trayectoria: "Nuestra forma de trabajar: escuchar antes de recomendar, hablar con precisión técnica y recibir a cada visitante como anfitriones.")
 
 ### `#preguntas`
+- **H2:** Preguntas frecuentes
 
 | Pregunta | Respuesta |
 |---|---|
